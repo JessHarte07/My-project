@@ -1,0 +1,117 @@
+root {
+  /* Base */
+  --color-cream:      #FCF6EC;  /* page background */
+  --color-forest:     #1F4D38;  /* dark green sections */
+  --color-forest-ink: #1B5E3F;  /* big headings on cream */
+  --color-ink:        #14281E;  /* body text on cream */
+
+  /* Accents */
+  --color-sun:        #FFA800;  /* orange: buttons, card */
+  --color-violet:     #6559B8;  /* purple card, links */
+  --color-leaf:       #1FB86A;  /* bright green card */
+  --color-lilac:      #E4D3F2;  /* level tiles */
+  --color-peach:      #FBD9A6;  /* "next 5-minute read" box */
+  --color-sand:       #E9E3D6;  /* neutral card */
+  --color-mint-text:  #CFE3D6;  /* soft text on forest */
+  --color-highlight:  #C5CFC2;  /* highlighted sentence */
+}
+
+/* ==========================================================
+   Typography scale (from Figma). Font: Alan Sans. Line-height 120%.
+   Desktop values by default, phone values below 768px.
+   ========================================================== */
+:root {
+  --fs-h1: 48px;   /* phone  (desktop 200px) */
+  --fs-h2: 42px;   /* phone  (desktop 112px) */
+  --fs-h3: 34px;   /* phone  (desktop 63px)  */
+  --fs-h4: 28px;   /* phone  (desktop 36px)  */
+  --fs-p1: 24px;   /* phone  (desktop 24px)  */
+  --fs-p2: 16px;   /* phone  (desktop 12px)  */
+}
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 200px;
+    --fs-h2: 112px;
+    --fs-h3: 63px;
+    --fs-h4: 36px;
+    --fs-p1: 24px;
+    --fs-p2: 12px;
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================
+   BASE: default typography for plain HTML elements
+   ========================================================== */
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    @apply bg-cream font-sans text-p2 text-ink antialiased;
+  }
+
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  h4 { @apply text-h4; }
+  a  { @apply underline-offset-4; }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-sun; }
+}
+
+/* ==========================================================
+   COMPONENTS: reusable classes used across the page
+   ========================================================== */
+@layer components {
+  /* Text styles (text-h1 ... text-p2 come from tailwind.config.js) */
+  .text-eyebrow { @apply text-p2 font-medium text-forest; }
+  .text-muted   { @apply text-p2 text-ink/70; }
+  .text-on-forest { @apply text-p2 text-mint-text; }
+
+  /* Layout */
+  .container-page { @apply mx-auto max-w-6xl px-6; }
+  .section        { @apply py-16 md:py-20; }
+  .section-forest { @apply bg-forest py-14 text-cream md:py-16; }
+
+  /* Buttons */
+  .btn           { @apply inline-flex items-center justify-center rounded-full px-6 py-2.5 text-p2 font-semibold transition-colors; }
+  .btn-sun       { @apply btn bg-sun text-ink hover:brightness-95; }
+  .btn-cream     { @apply btn bg-cream text-forest hover:bg-white; }
+  .btn-forest    { @apply btn bg-forest text-cream hover:brightness-110; }
+  .btn-icon-link { @apply inline-flex items-center gap-3 text-p1 font-semibold text-forest-ink; }
+
+  /* Cards */
+  .card-forest   { @apply rounded-2xl bg-forest p-8 text-cream; }
+  .card-sand     { @apply rounded-xl bg-sand p-5; }
+  .card-peach    { @apply rounded-2xl bg-peach p-6; }
+  .card-light    { @apply rounded-2xl bg-cream p-6 text-ink; }
+  .card-image    { @apply aspect-[3/4] overflow-hidden rounded-card; }
+
+  /* Level tiles (A1–C2) */
+  .level-tile       { @apply rounded-tile p-5; }
+  .level-tile-light { @apply level-tile bg-lilac text-forest; }
+  .level-tile-dark  { @apply level-tile bg-forest text-cream; }
+  .level-code       { @apply text-h4; }
+
+  /* Pills, badges, numbered circles */
+  .pill        { @apply rounded-full bg-sun px-4 py-1 text-p2 font-semibold; }
+  .num-circle  { @apply grid h-8 w-8 shrink-0 place-items-center rounded-full bg-leaf font-bold text-cream; }
+  .step-number { @apply text-p1 font-bold text-sun; }
+
+  /* FAQ */
+  .faq-item    { @apply border-t border-violet/50 pt-4; }
+  .faq-item summary { @apply cursor-pointer font-semibold text-violet; }
+}
+
+/* ==========================================================
+   UTILITIES: small extras
+   ========================================================== */
+@layer utilities {
+  .tilt-left  { @apply -rotate-3; }
+  .tilt-right { @apply rotate-3; }
+}
